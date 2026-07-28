@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Приглашение на свидание ✨</title>
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+
+    <!-- Встроенные стили: сайт работает даже без Tailwind CDN -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { width: 100%; margin: 0; }
+      button, input { font: inherit; }
+      button { border: 0; }
+
+      .relative { position: relative; }
+      .block { display: block; }
+      .flex { display: flex; }
+      .grid { display: grid; }
+      .hidden { display: none !important; }
+      .flex-col { flex-direction: column; }
+      .flex-row { flex-direction: row; }
+      .flex-wrap { flex-wrap: wrap; }
+      .items-center { align-items: center; }
+      .justify-center { justify-content: center; }
+      .justify-between { justify-content: space-between; }
+      .flex-1 { flex: 1 1 0%; }
+      .shrink-0 { flex-shrink: 0; }
+      .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+      .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .w-full { width: 100%; }
+      .w-20 { width: 5rem; }
+      .h-20 { height: 5rem; }
+      .max-w-lg { max-width: 32rem; }
+      .max-w-2xl { max-width: 42rem; }
+      .min-h-screen { min-height: 100vh; min-height: 100dvh; }
+      .min-h-\[480px\] { min-height: 480px; }
+      .min-h-\[110px\] { min-height: 110px; }
+
+      .mx-auto { margin-left: auto; margin-right: auto; }
+      .mt-2 { margin-top: .5rem; }
+      .mt-4 { margin-top: 1rem; }
+      .mb-1 { margin-bottom: .25rem; }
+      .mb-2 { margin-bottom: .5rem; }
+      .mb-4 { margin-bottom: 1rem; }
+      .mb-6 { margin-bottom: 1.5rem; }
+      .mb-8 { margin-bottom: 2rem; }
+      .p-4 { padding: 1rem; }
+      .p-6 { padding: 1.5rem; }
+      .px-2 { padding-left: .5rem; padding-right: .5rem; }
+      .px-3 { padding-left: .75rem; padding-right: .75rem; }
+      .px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; }
+      .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+      .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .pb-3 { padding-bottom: .75rem; }
+      .gap-2 { gap: .5rem; }
+      .gap-3 { gap: .75rem; }
+      .gap-4 { gap: 1rem; }
+      .space-y-4 > * + * { margin-top: 1rem; }
+      .space-y-5 > * + * { margin-top: 1.25rem; }
+
+      .text-left { text-align: left; }
+      .text-center { text-align: center; }
+      .text-xs { font-size: .75rem; line-height: 1rem; }
+      .text-sm { font-size: .875rem; line-height: 1.25rem; }
+      .text-base { font-size: 1rem; line-height: 1.5rem; }
+      .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+      .font-light { font-weight: 300; }
+      .font-medium { font-weight: 500; }
+      .font-semibold { font-weight: 600; }
+      .font-bold { font-weight: 700; }
+      .font-extrabold { font-weight: 800; }
+      .italic { font-style: italic; }
+      .uppercase { text-transform: uppercase; }
+      .tracking-wider { letter-spacing: .05em; }
+      .tracking-widest { letter-spacing: .1em; }
+      .leading-tight { line-height: 1.15; }
+
+      .text-white { color: #fff; }
+      .text-rose-100 { color: #ffe4e6; }
+      .text-rose-200 { color: #fecdd3; }
+      .text-rose-300 { color: #fda4af; }
+      .text-emerald-300 { color: #6ee7b7; }
+      .text-rose-100\/80 { color: rgba(255,228,230,.8); }
+      .text-rose-200\/60 { color: rgba(254,205,211,.6); }
+      .text-rose-200\/70 { color: rgba(254,205,211,.7); }
+      .text-rose-200\/80 { color: rgba(254,205,211,.8); }
+      .text-rose-200\/90 { color: rgba(254,205,211,.9); }
+
+      .rounded-lg { border-radius: .5rem; }
+      .rounded-xl { border-radius: .75rem; }
+      .rounded-2xl { border-radius: 1rem; }
+      .rounded-3xl { border-radius: 1.5rem; }
+      .rounded-full { border-radius: 9999px; }
+      .border { border-width: 1px; border-style: solid; }
+      .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+      .border-white\/10 { border-color: rgba(255,255,255,.1); }
+      .border-white\/20 { border-color: rgba(255,255,255,.2); }
+      .border-rose-400\/30 { border-color: rgba(251,113,133,.3); }
+      .border-rose-400\/40 { border-color: rgba(251,113,133,.4); }
+      .border-rose-400\/50 { border-color: rgba(251,113,133,.5); }
+
+      .bg-white\/10 { background: rgba(255,255,255,.1); }
+      .bg-rose-500\/20 { background: rgba(244,63,94,.2); }
+      .bg-gradient-to-r { background-image: linear-gradient(to right, #f43f5e, #db2777); }
+      .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,.25), 0 4px 6px -4px rgba(0,0,0,.25); }
+      .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,.45); }
+      .drop-shadow-md { filter: drop-shadow(0 4px 3px rgba(0,0,0,.25)); }
+
+      .cursor-pointer { cursor: pointer; }
+      .cursor-not-allowed { cursor: not-allowed; }
+      .select-none { user-select: none; -webkit-user-select: none; }
+      .opacity-0 { opacity: 0; }
+      .opacity-50 { opacity: .5; }
+      .z-10 { z-index: 10; }
+      .z-20 { z-index: 20; }
+
+      .top-10 { top: 2.5rem; }
+      .top-12 { top: 3rem; }
+      .top-1\/4 { top: 25%; }
+      .bottom-12 { bottom: 3rem; }
+      .bottom-20 { bottom: 5rem; }
+      .left-10 { left: 2.5rem; }
+      .left-16 { left: 4rem; }
+      .right-10 { right: 2.5rem; }
+      .right-12 { right: 3rem; }
+      .right-1\/3 { right: 33.333%; }
+
+      .transition-all { transition: all .3s ease; }
+      .transition-opacity { transition: opacity .3s ease; }
+      .transition-transform { transition: transform .3s ease; }
+      .duration-300 { transition-duration: .3s; }
+
+      @keyframes twBounce {
+        0%, 100% { transform: translateY(-8%); animation-timing-function: cubic-bezier(.8,0,1,1); }
+        50% { transform: translateY(0); animation-timing-function: cubic-bezier(0,0,.2,1); }
+      }
+      .animate-bounce { animation: twBounce 1.4s infinite; }
+
+      button:active { transform: scale(.98); }
+      input::placeholder { color: rgba(255,255,255,.3); }
+      input:focus { outline: none; border-color: #fb7185; }
+
+      /* Эти правила важнее utility-классов */
+      .page-step { display: none !important; }
+      .page-step.active { display: flex !important; }
+
+      /* Стабильный экран на iPhone, включая адресную строку и safe area */
+      body {
+        width: 100%;
+        min-height: 100svh;
+        padding:
+          max(16px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(16px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+      }
+      main {
+        min-height: calc(100svh - max(32px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+      }
+      #buttonsBox { overflow: visible; }
+      #noBtn { max-width: calc(100vw - 40px); white-space: nowrap; }
+
+      @media (max-width: 639px) {
+        body { align-items: center; }
+        main { min-height: calc(100svh - 32px); padding: 12px 0; }
+        #page1 { max-width: 100%; }
+        #page1 h1 {
+          font-size: clamp(2rem, 10vw, 2.75rem);
+          line-height: 1.06;
+          max-width: 360px;
+          overflow-wrap: normal;
+          word-break: normal;
+        }
+        #page1 p { max-width: 340px; }
+        #buttonsBox {
+          flex-direction: column;
+          flex-wrap: nowrap;
+          gap: 14px;
+          min-height: 150px;
+        }
+        #buttonsBox button { width: min(100%, 280px); }
+        .floating-heart { font-size: 1.5rem; }
+        .left-10 { left: .75rem; }
+        .left-16 { left: 1rem; }
+        .right-10, .right-12 { right: .75rem; }
+        .top-10, .top-12 { top: 1rem; }
+        .bottom-12, .bottom-20 { bottom: 1rem; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        #page5 .flex.items-center.justify-between { gap: 10px; }
+        #page5 .flex.items-center.justify-between > div { min-width: 0; }
+        #page5 .text-lg { overflow-wrap: anywhere; }
+      }
+
+      @media (min-width: 640px) {
+        .sm\:flex-row { flex-direction: row; }
+        .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .sm\:gap-4 { gap: 1rem; }
+        .sm\:gap-6 { gap: 1.5rem; }
+        .sm\:w-24 { width: 6rem; }
+        .sm\:h-24 { height: 6rem; }
+        .sm\:p-5 { padding: 1.25rem; }
+        .sm\:p-8 { padding: 2rem; }
+        .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+        .sm\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
+        .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+        .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+        .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+        .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .floating-heart, .animate-bounce { animation-duration: 5s; }
+      }
+    </style>
+
+    <style>
+        html {
+            height: -webkit-fill-available;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #3b1130 50%, #200826 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            min-height: -webkit-fill-available;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            padding-top: max(1rem, env(safe-area-inset-top));
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+            padding-left: max(1rem, env(safe-area-inset-left));
+            padding-right: max(1rem, env(safe-area-inset-right));
+        }
+
+        /* Prevent auto-zoom on input tap in iOS Safari */
+        input[type="date"],
+        input[type="time"],
+        input[type="text"] {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            color-scheme: dark;
+        }
+
+        /* Glassmorphism card effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Glowing button effect */
+        .btn-glow {
+            box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:active, .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.8);
+            transform: scale(0.98);
+        }
+
+        /* Bright floating hearts in background */
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: float 12s infinite ease-in-out, sparkle 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.9));
+            opacity: 0.95;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.7)) brightness(1); }
+            50% { filter: drop-shadow(0 0 20px rgba(255, 182, 193, 1)) brightness(1.5); }
+        }
+
+        /* Step transition effects */
+        .page-step {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .page-step.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Option selection state */
+        .option-selected {
+            border-color: #f43f5e !important;
+            background: rgba(244, 63, 94, 0.25) !important;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+        }
+
+        /* Smooth transformation for runaway button */
+        #noBtn {
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="relative flex items-center justify-center p-4 min-h-screen">
+
+    <div class="floating-heart text-3xl sm:text-4xl top-10 left-10" style="animation-delay: 0s;">💖</div>
+    <div class="floating-heart text-2xl sm:text-3xl top-1/4 right-12" style="animation-delay: 1.5s;">✨</div>
+    <div class="floating-heart text-4xl sm:text-5xl bottom-12 left-16" style="animation-delay: 3s;">🌸</div>
+    <div class="floating-heart text-3xl sm:text-4xl bottom-20 right-10" style="animation-delay: 4.5s;">💘</div>
+    <div class="floating-heart text-2xl sm:text-3xl top-12 right-1/3" style="animation-delay: 2s;">🌟</div>
+
+    <!-- MAIN FULL-SCREEN CONTAINER -->
+    <main class="relative z-10 w-full max-w-2xl min-h-[480px] flex items-center justify-center py-4">
+
+        <!-- ================= PAGE 1 ================= -->
+        <section id="page1" class="page-step active flex-col items-center text-center w-full max-w-lg mx-auto">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-card flex items-center justify-center text-4xl sm:text-5xl mb-6 shadow-lg border border-rose-400/30 animate-bounce">
+                💌
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4 leading-tight drop-shadow-md px-2">
+                Пойдёшь со мной на свидание?
+            </h1>
+            
+            <p class="text-rose-200/90 text-base sm:text-lg mb-8 font-light px-2">
+                Я приготовил кое-что особенное для нас с тобой ✨
+            </p>
+
+            <!-- Buttons Container -->
+            <div id="buttonsBox" class="w-full flex flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 min-h-[110px] relative">
+                <button onclick="goToPage(2)" class="btn-glow px-8 sm:px-10 py-4 bg-gradient-to-r from-rose-500 to-pink-600 active:scale-95 text-white font-bold text-xl rounded-2xl cursor-pointer shadow-lg z-20 shrink-0 select-none">
+                    Да! 🥰
+                </button>
+
+                <button id="noBtn" onmouseover="moveNoButton(event)" ontouchstart="moveNoButton(event)" onclick="moveNoButton(event)" class="glass-card px-6 sm:px-8 py-4 text-rose-200/90 font-bold text-lg rounded-2xl cursor-pointer border border-white/20 hover:border-rose-300/40 z-10 transition-all shrink-0 select-none">
+                    Серьёзно? 😜
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2 ================= -->
+        <section id="page2" class="page-step flex-col items-center text-center w-full">
+            <span class="text-xs uppercase tracking-widest text-rose-300 font-semibold mb-2">Шаг 1 из 3</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">Как проведём время?</h2>
+            <p class="text-rose-200/80 text-sm sm:text-base mb-6">Нажми на понравившийся вариант</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 w-full">
+                <!-- Option 1 -->
+                <button onclick="selectOption('dateType', 'Закажем что-нибудь домой 🍕', this)" class="option-btn-p2 glass-card p-4 sm:p-5 rounded-2xl text-left active:scale-98 hover:border-rose-400 transition-all cursor-pointer flex flex-col justify-between group">
+                    <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🍕</div>
+                    <div>
+                        <div class="font-bold text-base sm:text-lg text-white mb-1">Закажем что-нибудь домой</div>
+                        <div class="text-xs text-rose-200/70">Любимая еда, плед, уютная атмосфера и никакой суеты</div>
+                    </div>
+                </button>
+
+                <!-- Option 2 -->
+                <button onclick="selectOption('dateType', 'Уютное кино 🍿', this)" class="option-btn-p2 glass-card p-4 sm:p-5 rounded-2xl text-left active:scale-98 hover:border-rose-400 transition-all cursor-pointer flex flex-col justify-between group">
+                    <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🍿</div>
+                    <div>
+                        <div class="font-bold text-base sm:text-lg text-white mb-1">Уютное кино</div>
+                        <div class="text-xs text-rose-200/70">Интересный фильм, попкорн и тёплый вечер вместе</div>
+                    </div>
+                </button>
+
+                <!-- Option 3 -->
+                <button onclick="selectOption('dateType', 'Встретить рассвет 🌅', this)" class="option-btn-p2 glass-card p-4 sm:p-5 rounded-2xl text-left active:scale-98 hover:border-rose-400 transition-all cursor-pointer flex flex-col justify-between group">
+                    <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🌅</div>
+                    <div>
+                        <div class="font-bold text-base sm:text-lg text-white mb-1">Встретить рассвет</div>
+                        <div class="text-xs text-rose-200/70">Тёплый плед, горячий кофе и самый красивый утренний вид</div>
+                    </div>
+                </button>
+
+                <!-- Option 4 -->
+                <button onclick="selectOption('dateType', 'Пикник на природе 🧺', this)" class="option-btn-p2 glass-card p-4 sm:p-5 rounded-2xl text-left active:scale-98 hover:border-rose-400 transition-all cursor-pointer flex flex-col justify-between group">
+                    <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🧺</div>
+                    <div>
+                        <div class="font-bold text-base sm:text-lg text-white mb-1">Пикник на природе</div>
+                        <div class="text-xs text-rose-200/70">Уютное покрывало, вкусная еда и свежий воздух</div>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3 ================= -->
+        <section id="page3" class="page-step flex-col items-center text-center w-full max-w-lg mx-auto">
+            <span class="text-xs uppercase tracking-widest text-rose-300 font-semibold mb-2">Шаг 2 из 3</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">Способ оплаты</h2>
+            <p class="text-rose-200/80 text-sm sm:text-base mb-8">Нажми на вариант оплаты</p>
+
+            <div class="grid grid-cols-2 gap-4 w-full mb-6">
+                <!-- Option 1: Нал -->
+                <button onclick="selectOption('paymentType', 'Нал 💵', this)" class="option-btn-p3 glass-card p-6 rounded-2xl flex flex-col items-center justify-center hover:border-rose-400 transition-all cursor-pointer group">
+                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">💵</div>
+                    <div class="font-bold text-xl text-white">Нал</div>
+                </button>
+
+                <!-- Option 2: Анал -->
+                <button onclick="selectOption('paymentType', 'Анал 💳', this)" class="option-btn-p3 glass-card p-6 rounded-2xl flex flex-col items-center justify-center hover:border-rose-400 transition-all cursor-pointer group">
+                    <div class="text-4xl mb-2 group-hover:scale-110 transition-transform">💳</div>
+                    <div class="font-bold text-xl text-white">Анал</div>
+                </button>
+            </div>
+
+            <!-- Dynamic Error Message -->
+            <div id="paymentStatusMsg" class="hidden w-full p-4 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-rose-200 font-bold text-lg animate-bounce text-center">
+                ❌ Оплата не прошла 😜
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4 ================= -->
+        <section id="page4" class="page-step flex-col items-center text-center w-full max-w-lg mx-auto">
+            <span class="text-xs uppercase tracking-widest text-rose-300 font-semibold mb-2">Шаг 3 из 3</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-2">Когда встречаемся?</h2>
+            <p class="text-rose-200/80 text-sm sm:text-base mb-8">Выбери удобную дату и время</p>
+
+            <div class="glass-card p-6 rounded-3xl w-full text-left space-y-5">
+                <!-- Date input -->
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rose-200 font-semibold mb-2">Дата свидания</label>
+                    <input type="date" id="dateInput" onchange="validatePage4()" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-400 transition-all">
+                </div>
+
+                <!-- Time input -->
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rose-200 font-semibold mb-2">Время</label>
+                    <input type="time" id="timeInput" onchange="validatePage4()" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-400 transition-all">
+                </div>
+
+                <!-- Quick buttons -->
+                <div>
+                    <span class="text-xs text-rose-200/60 block mb-2">Быстрый выбор времени:</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setQuickTime('18:00')" class="px-3 py-1.5 bg-white/10 hover:bg-rose-500/30 rounded-lg text-xs text-rose-100 transition-all">18:00</button>
+                        <button onclick="setQuickTime('19:30')" class="px-3 py-1.5 bg-white/10 hover:bg-rose-500/30 rounded-lg text-xs text-rose-100 transition-all">19:30</button>
+                        <button onclick="setQuickTime('21:00')" class="px-3 py-1.5 bg-white/10 hover:bg-rose-500/30 rounded-lg text-xs text-rose-100 transition-all">21:00</button>
+                    </div>
+                </div>
+
+                <!-- Comment -->
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-rose-200 font-semibold mb-2">Особые пожелания (по желанию)</label>
+                    <input type="text" id="commentInput" placeholder="Например: хочу захватить вкусный кофе..." class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-rose-400 transition-all placeholder:text-white/30">
+                </div>
+
+                <button id="nextBtnP4" onclick="goToPage(5)" disabled class="btn-glow w-full py-4 mt-2 bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-lg rounded-2xl opacity-50 cursor-not-allowed transition-all">
+                    Завершить ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5 ================= -->
+        <section id="page5" class="page-step flex-col items-center text-center w-full max-w-lg mx-auto">
+            <span class="text-xs uppercase tracking-widest text-rose-300 font-semibold mb-2">Финал</span>
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-white mb-2">Всё готово! 🎉</h2>
+            <p class="text-rose-200/80 text-sm sm:text-base mb-6">Вот наше идеальное приглашение. Вы можете отредактировать любую деталь:</p>
+
+            <!-- Summary Ticket -->
+            <div class="glass-card p-6 sm:p-8 rounded-3xl w-full text-left space-y-4 border border-rose-400/40 relative shadow-2xl mb-6">
+                
+                <!-- Format Item -->
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <div>
+                        <div class="text-xs text-rose-300 uppercase font-semibold">Формат свидания</div>
+                        <div id="summaryDateType" class="text-lg font-bold text-white">Закажем что-нибудь домой 🍕</div>
+                    </div>
+                    <button onclick="goToPage(2)" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-rose-200 transition-all">Изменить</button>
+                </div>
+
+                <!-- Payment Item -->
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <div>
+                        <div class="text-xs text-rose-300 uppercase font-semibold">Способ оплаты</div>
+                        <div id="summaryPayment" class="text-lg font-bold text-white">Анал 💳</div>
+                    </div>
+                    <button onclick="goToPage(3)" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-rose-200 transition-all">Изменить</button>
+                </div>
+
+                <!-- Date & Time Item -->
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <div>
+                        <div class="text-xs text-rose-300 uppercase font-semibold">Дата и время</div>
+                        <div id="summaryDateTime" class="text-lg font-bold text-white">Завтра в 19:00</div>
+                    </div>
+                    <button onclick="goToPage(4)" class="text-xs px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-rose-200 transition-all">Изменить</button>
+                </div>
+
+                <!-- Wishes Item -->
+                <div>
+                    <div class="text-xs text-rose-300 uppercase font-semibold">Пожелания</div>
+                    <div id="summaryComment" class="text-sm italic text-rose-100/80">Без особых пожеланий</div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 w-full">
+                <button onclick="copyInvitation()" class="btn-glow flex-1 py-4 bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold rounded-2xl cursor-pointer shadow-lg hover:scale-102 transition-all">
+                    Скопировать для отправки 📋
+                </button>
+                <button onclick="triggerConfetti()" class="glass-card px-6 py-4 text-rose-200 font-bold rounded-2xl hover:border-rose-400 transition-all">
+                    Праздничный салют 🎊
+                </button>
+            </div>
+
+            <div id="toastMessage" class="mt-4 text-sm text-emerald-300 font-medium opacity-0 transition-opacity duration-300">
+                Скопировано! Отправь это сообщение в Telegram  ❤️
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // State store
+        const dateState = {
+            dateType: '',
+            paymentType: '',
+            date: '',
+            time: '',
+            comment: ''
+        };
+
+        // Set default date on load
+        window.addEventListener('DOMContentLoaded', function() {
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const yyyy = tomorrow.getFullYear();
+            const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+            const dd = String(tomorrow.getDate()).padStart(2, '0');
+            
+            document.getElementById('dateInput').value = `${yyyy}-${mm}-${dd}`;
+            document.getElementById('timeInput').value = "19:00";
+            validatePage4();
+        });
+
+        // Switch pages smoothly
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page-step').forEach(step => {
+                step.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById('page' + pageNumber);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            if (pageNumber === 5) {
+                updateSummary();
+                triggerConfetti();
+            }
+        }
+
+        // Runaway "No" button logic adapted for iPhone touch events
+        let runawayCount = 0;
+        function moveNoButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            const btn = document.getElementById('noBtn');
+            const box = document.getElementById('buttonsBox');
+            if (!btn || !box) return;
+
+            runawayCount++;
+
+            const boxRect = box.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            const padding = 8;
+
+            const maxX = Math.max(padding, boxRect.width - btnRect.width - padding);
+            const maxY = Math.max(padding, boxRect.height - btnRect.height - padding);
+
+            btn.style.position = 'absolute';
+            btn.style.left = Math.round(padding + Math.random() * Math.max(0, maxX - padding)) + 'px';
+            btn.style.top = Math.round(padding + Math.random() * Math.max(0, maxY - padding)) + 'px';
+            btn.style.transform = 'none';
+
+            const phrases = [
+                "Уверена? 😉",
+                "Подумай ещё! 🍕",
+                "Кнопка сломалась!",
+                "Эй, туда нельзя! 😄",
+                "Только «Да»! ❤️"
+            ];
+            btn.innerText = phrases[runawayCount % phrases.length];
+        }
+
+        // Select option logic
+        function selectOption(key, value, element) {
+            dateState[key] = value;
+
+            if (key === 'dateType') {
+                document.querySelectorAll('.option-btn-p2').forEach(btn => btn.classList.remove('option-selected'));
+                element.classList.add('option-selected');
+                
+                setTimeout(() => {
+                    goToPage(3);
+                }, 250);
+            }
+
+            if (key === 'paymentType') {
+                document.querySelectorAll('.option-btn-p3').forEach(btn => btn.classList.remove('option-selected'));
+                element.classList.add('option-selected');
+
+                const statusMsg = document.getElementById('paymentStatusMsg');
+
+                if (value.includes('Нал')) {
+                    if (statusMsg) {
+                        statusMsg.classList.remove('hidden');
+                    }
+                } else {
+                    if (statusMsg) {
+                        statusMsg.classList.add('hidden');
+                    }
+                    setTimeout(() => {
+                        goToPage(4);
+                    }, 250);
+                }
+            }
+        }
+
+        // Quick time picker
+        function setQuickTime(timeStr) {
+            document.getElementById('timeInput').value = timeStr;
+            validatePage4();
+        }
+
+        // Page 4 validation
+        function validatePage4() {
+            const dateVal = document.getElementById('dateInput').value;
+            const timeVal = document.getElementById('timeInput').value;
+            const nextBtn = document.getElementById('nextBtnP4');
+
+            if (dateVal && timeVal) {
+                dateState.date = dateVal;
+                dateState.time = timeVal;
+                nextBtn.disabled = false;
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.disabled = true;
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        // Update Page 5 summary ticket
+        function updateSummary() {
+            dateState.comment = document.getElementById('commentInput').value.trim();
+
+            document.getElementById('summaryDateType').innerText = dateState.dateType || 'Закажем что-нибудь домой 🍕';
+            document.getElementById('summaryPayment').innerText = dateState.paymentType || 'Анал 💳';
+
+            if (dateState.date && dateState.time) {
+                const dateObj = new Date(dateState.date);
+                const formattedDate = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+                document.getElementById('summaryDateTime').innerText = `${formattedDate} в ${dateState.time}`;
+            } else {
+                document.getElementById('summaryDateTime').innerText = 'Завтра в 19:00';
+            }
+
+            document.getElementById('summaryComment').innerText = dateState.comment ? `"${dateState.comment}"` : 'Без особых пожеланий';
+        }
+
+        // Confetti effect
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        // Copy text for Telegram/WhatsApp
+        function copyInvitation() {
+            const textToCopy = `✨ Приглашение на свидание принято! ✨\n\n` +
+                `📍 Формат: ${dateState.dateType}\n` +
+                `💳 Оплата: ${dateState.paymentType}\n` +
+                `📅 Время: ${document.getElementById('summaryDateTime').innerText}\n` +
+                (dateState.comment ? `💬 Пожелание: ${dateState.comment}\n` : '') +
+                `\nЖду нашей встречи с нетерпением! ❤️`;
+
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = textToCopy;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const toast = document.getElementById('toastMessage');
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
